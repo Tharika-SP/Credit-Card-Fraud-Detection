@@ -272,6 +272,5 @@ https://doi.org/10.1016/j.tbench.2025.100252
 ## 15. Authors
 
 **Tharika S P**  
-**Praveena Sri S**
 
 GitHub: https://github.com/Tharika-SP
