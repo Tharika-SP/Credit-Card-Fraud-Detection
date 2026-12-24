@@ -225,7 +225,7 @@ The notebook includes the following visualizations:
 ```text
 Credit-Card-Fraud-Detection/
 │
-├── fraud_detection_hybrid_quantum_(2)(2).ipynb
+├── fraud_detection_hybrid_quantum.ipynb
 ├── README.md
 └── requirements.txt
 ```
