@@ -235,7 +235,7 @@ I included the following visualizations in the notebook to better understand the
 
 - Class distribution
 - Transaction amount boxplot
-- ROC curves (full range and zoomed)
+- ROC curves 
 - AUC comparison chart
 - Grouped evaluation metrics
 - Confusion matrices
