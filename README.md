@@ -190,10 +190,10 @@ To understand how well each model performs, I used the following evaluation metr
 | SVM | 0.0223 | 0.9286 | 0.0435 | 0.9580 | 92.98% |
 | Random Forest | 0.0146 | 0.9184 | 0.0288 | 0.9664 | 89.35% |
 | XGBoost | 0.0158 | 0.9184 | 0.0310 | 0.9706 | 90.12% |
-| CNN | 0.0231 | 0.9286 | 0.0450 | 0.9608 | 93.22% |
-| LSTM | 0.0242 | 0.9082 | 0.0472 | 0.9722 | 93.69% |
-| Hybrid Model (AE + RF + XGBoost) | 0.0218 | 0.8673 | 0.0425 | 0.9640 | 93.28% |
-| VQC (Quantum) | 0.5402 | 0.4796 | 0.5081 | 0.5398 | 54.04% |
+| CNN | 0.0251 | 0.9082 | 0.0489 | 0.9606 | 93.93% |
+| LSTM | 0.0249 | 0.9184 | 0.0486 | 0.9744 | 93.81% |
+| Hybrid Model (AE + RF + XGBoost) | 0.0444 | 0.8673 | 0.0845 | 0.9658 | 96.77% |
+| VQC (Quantum) | 0.4932 | 0.3673 | 0.4211 | 0.4987 | 50.00% |
 
 **Note:** These metrics are taken from the executed notebook and rounded to four decimal places. The VQC uses a separate, roughly balanced test sample, so its results should not be directly compared with those of the classical models.
 
@@ -202,11 +202,11 @@ To understand how well each model performs, I used the following evaluation metr
 After comparing the results, I observed the following:
 
 - Isolation Forest achieved the highest F1-score (0.2642) among the comparable models.
-- LSTM achieved the highest ROC-AUC (0.9722).
-- The highest fraud recall was 92.86%, achieved by Logistic Regression, KNN, SVM and CNN.
+- LSTM achieved the highest ROC-AUC (0.9744).
+- The highest fraud recall was 92.86%, achieved by Logistic Regression, KNN and SVM.
 - Random Forest reached 89.35% accuracy, 91.84% recall and 1.46% precision.
-- The hybrid model reached an F1-score of 0.0425 and ROC-AUC of 0.9640.
-- The quantum classifier, evaluated separately, reached an ROC-AUC of 0.5398 (0.5 is random).
+- The hybrid model reached an F1-score of 0.0845 and ROC-AUC of 0.9658.
+- The quantum classifier, evaluated separately, reached an ROC-AUC of 0.4987 (0.5 is random).
 
 One thing I noticed during the evaluation is that accuracy alone is not enough to judge a fraud detection model. Since fraudulent transactions make up only a very small percentage of the dataset, a model can achieve high accuracy without identifying fraud effectively. This makes precision, recall, F1-score and ROC-AUC important metrics for this project.
 
@@ -216,16 +216,16 @@ I also performed an ablation study to understand how each component contributes 
 
 | Model Configuration | Precision | Recall | F1-score | ROC-AUC | Accuracy |
 |---|---|---|---|---|---|
-| Full Hybrid (AE + RF + XGB) | 0.0218 | 0.8673 | 0.0425 | 0.9640 | 93.28% |
+| Full Hybrid (AE + RF + XGB) | 0.0444 | 0.8673 | 0.0845 | 0.9658 | 96.77% |
 | Without Autoencoder | 0.0151 | 0.9082 | 0.0296 | 0.9757 | 89.77% |
-| Without Bagging (RF) | 0.0191 | 0.8776 | 0.0374 | 0.9564 | 92.23% |
-| Without Boosting (XGB) | 0.0261 | 0.8367 | 0.0507 | 0.9659 | 94.61% |
+| Without Bagging (RF) | 0.0345 | 0.8878 | 0.0663 | 0.9669 | 95.70% |
+| Without Boosting (XGB) | 0.0561 | 0.8469 | 0.1053 | 0.9653 | 97.52% |
 
 The ablation results showed how the model's performance changed when individual components were removed:
 
-- Without Autoencoder: Removing this component lowered the F1-score from 0.0425 to 0.0296.
-- Without Bagging (RF): Removing this component lowered the F1-score from 0.0425 to 0.0374.
-- Without Boosting (XGB): Removing this component raised the F1-score from 0.0425 to 0.0507.
+- Without Autoencoder: Removing this component lowered the F1-score from 0.0845 to 0.0296.
+- Without Bagging (RF): Removing this component lowered the F1-score from 0.0845 to 0.0663.
+- Without Boosting (XGB): Removing this component raised the F1-score from 0.0845 to 0.1053.
 
 These results helped me understand the contribution of each component and showed that combining multiple techniques does not always guarantee better performance.
 
@@ -235,7 +235,7 @@ I included the following visualizations in the notebook to better understand the
 
 - Class distribution
 - Transaction amount boxplot
-- ROC curves 
+- ROC curves
 - AUC comparison chart
 - Grouped evaluation metrics
 - Confusion matrices
