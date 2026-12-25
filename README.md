@@ -2,27 +2,31 @@
 
 ## 1. Project Overview
 
-Credit card fraud is a major challenge in digital financial transactions. Detecting fraudulent transactions accurately helps financial institutions minimize financial losses and improve transaction security.
+Credit card fraud is a growing concern in digital transactions. Identifying fraudulent transactions is important for preventing financial losses and making online payments more secure.
 
-This project implements a machine learning-based credit card fraud detection system by comparing traditional machine learning algorithms, deep learning models, and a hybrid AI approach.
+In this project, I worked on detecting fraudulent credit card transactions using different machine learning and deep learning techniques. I also explored a hybrid approach to see how combining multiple models could help improve fraud detection.
 
-The proposed hybrid approach combines an Autoencoder for feature extraction with Random Forest (Bagging) and XGBoost (Boosting). The project also explores Quantum Machine Learning using a Variational Quantum Classifier (VQC).
+The proposed hybrid approach uses an Autoencoder for feature extraction, followed by Random Forest (Bagging) and XGBoost (Boosting) for classification. Along with these models, I experimented with Quantum Machine Learning using a Variational Quantum Classifier (VQC).
 
 This project is based on the research paper by Mia et al. (2025).
 
 ## 2. Project Objectives
 
-- Analyze credit card transaction data and identify fraudulent patterns.
-- Handle highly imbalanced transaction data using SMOTE.
-- Implement and compare multiple machine learning algorithms.
+The main objectives of this project are:
+
+- Analyze credit card transaction data to identify patterns in fraudulent transactions.
+- Handle the class imbalance in the dataset using SMOTE.
+- Implement and compare different machine learning algorithms.
 - Explore deep learning models for fraud detection.
-- Develop a hybrid model combining Autoencoder, Random Forest, and XGBoost.
+- Build a hybrid model combining Autoencoder, Random Forest, and XGBoost.
 - Experiment with Quantum Machine Learning using a Variational Quantum Classifier.
-- Evaluate model performance using multiple classification metrics.
+- Compare the performance of the models using different classification metrics.
 
 ## 3. Dataset
 
 **Dataset:** European Credit Card Fraud Detection Dataset (ULB / Worldline)
+
+The dataset contains the following:
 
 - Total transactions: 284,807
 - Legitimate transactions: 284,315
@@ -34,14 +38,14 @@ This project is based on the research paper by Mia et al. (2025).
 - `0` – Legitimate transaction
 - `1` – Fraudulent transaction
 
-The dataset contains anonymized transaction features, including:
+The dataset contains anonymized transaction features:
+
 - `V1` to `V28`: PCA-transformed features
 - `Time`: Time elapsed between transactions
 - `Amount`: Transaction amount
 - `Class`: Target variable
 
-**Dataset source:**  
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+**Dataset source:** https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
 The notebook automatically downloads the dataset if a complete local copy is not available.
 
@@ -61,47 +65,54 @@ The notebook automatically downloads the dataset if a complete local copy is not
 - TensorFlow / Keras
 - Qiskit
 - Qiskit Machine Learning
+- Qiskit Algorithms
 - Qiskit Aer
 
 **Development Environment:** Google Colab / Jupyter Notebook
 
 ## 5. Project Workflow
 
-1. Dataset Loading and Exploration
-2. Exploratory Data Analysis (EDA)
-3. Class Imbalance Analysis
-4. Outlier Detection and Removal
-5. Feature Scaling
-6. Stratified Train-Test Split
-7. Handling Class Imbalance Using SMOTE
-8. Traditional Machine Learning Model Training
-9. Deep Learning Model Implementation
-10. Autoencoder-Based Feature Extraction
-11. Hybrid Model Development
-12. Quantum Machine Learning Experiment
-13. Model Evaluation and Comparison
-14. Ablation Study
+The project was carried out in the following order:
+
+1. Loading and exploring the dataset
+2. Performing Exploratory Data Analysis (EDA)
+3. Understanding the class imbalance
+4. Splitting the data using stratified train-test splitting
+5. Detecting and removing outliers (training data only)
+6. Scaling the features (fitted on training data only)
+7. Handling class imbalance using SMOTE
+8. Training traditional machine learning models
+9. Implementing deep learning models
+10. Extracting features using an Autoencoder
+11. Building the hybrid model
+12. Experimenting with Quantum Machine Learning
+13. Evaluating and comparing model performance
+14. Performing an ablation study
 
 ## 6. Algorithms Implemented
 
 ### A. Traditional Machine Learning Algorithms
 
-1. Isolation Forest
-2. Logistic Regression
-3. Decision Tree
-4. K-Nearest Neighbors (KNN)
-5. Support Vector Machine (SVM)
-6. Random Forest
-7. XGBoost
+I implemented the following algorithms to compare their performance in detecting fraudulent transactions:
+
+- Isolation Forest
+- Logistic Regression
+- Decision Tree
+- K-Nearest Neighbors (KNN)
+- Support Vector Machine (SVM)
+- Random Forest
+- XGBoost
 
 ### B. Deep Learning Algorithms
 
-1. Convolutional Neural Network (CNN)
-2. Long Short-Term Memory (LSTM)
+I also experimented with the following deep learning models:
+
+- Convolutional Neural Network (CNN)
+- Long Short-Term Memory (LSTM)
 
 ### C. Proposed Hybrid Model
 
-The proposed hybrid model combines three components:
+The hybrid model developed in this project combines three components:
 
 **1. Autoencoder**
 - Learns a compressed representation of transaction features.
@@ -109,54 +120,57 @@ The proposed hybrid model combines three components:
 - Trained using legitimate training transactions.
 
 **2. Random Forest**
-- Uses the encoded features for classification.
+- Uses the encoded features generated by the Autoencoder for classification.
 - Implements the Bagging approach.
 
 **3. XGBoost**
-- Uses the same encoded features.
+- Uses the same encoded features for classification.
 - Implements the Boosting approach.
 
-The final prediction is generated by averaging the probability scores from Random Forest and XGBoost, using a threshold of 0.5.
+For the final prediction, I averaged the probability scores obtained from Random Forest and XGBoost. A threshold of 0.5 is used to classify a transaction as fraudulent or legitimate.
 
 ### D. Quantum Machine Learning
 
-A Variational Quantum Classifier (VQC) is implemented as an exploratory experiment using Qiskit.
+As an additional experiment, I implemented a Variational Quantum Classifier (VQC) using Qiskit.
 
-- Principal Component Analysis (PCA) reduces the input to 4 features.
-- A 4-qubit ZZFeatureMap is used.
-- RealAmplitudes ansatz is used.
-- COBYLA is used as the optimizer.
-- The experiment runs on a quantum simulator.
+The implementation includes:
 
-The VQC is evaluated separately and is not part of the proposed Autoencoder + Random Forest + XGBoost hybrid model.
+- Principal Component Analysis (PCA) to reduce the input to 4 features.
+- A 4-qubit ZZFeatureMap.
+- RealAmplitudes ansatz.
+- COBYLA as the optimizer.
+- A quantum simulator for running the experiment.
+
+The VQC is evaluated separately and is not included in the proposed Autoencoder + Random Forest + XGBoost hybrid model.
 
 ## 7. Data Preprocessing
 
-The following preprocessing operations are performed:
+Before training the models, I carried out the following preprocessing steps:
 
-- Missing-value inspection.
-- Outlier removal using the Interquartile Range (IQR) method on legitimate transactions.
-- Standardization of transaction Amount and Time.
-- Stratified 80:20 train-test split.
-- SMOTE applied to the training data only.
-- A random 60,000-row sample of the balanced training data is used for model training to reduce computational requirements.
+- Checked the dataset for missing values.
+- Split the data into training and testing sets using an 80:20 stratified split.
+- Removed outliers using the Interquartile Range (IQR) method on legitimate training transactions only.
+- Standardized transaction `Amount` and `Time`, with scaling fitted on the training data.
+- Applied SMOTE only to the training data to handle class imbalance.
+- Selected a random sample of 60,000 rows from the balanced training data to reduce computational requirements.
 
 ### Dataset Distribution After Preprocessing
 
 | Stage | Records |
-|---|---:|
+|---|---|
 | Original dataset | 284,807 |
-| After outlier removal | 252,945 |
-| Training set | 202,356 |
-| Testing set | 50,589 |
-| Training data after SMOTE | 403,924 |
+| Training split (before outlier removal) | 227,845 |
+| Outliers removed from training data | 25,499 |
+| Training set after outlier removal | 202,346 |
+| Testing set | 56,962 |
+| Training data after SMOTE | 403,904 |
 | Training sample used by models | 60,000 |
 
-The test set retains its natural class distribution and is not SMOTE-balanced.
+The test set is not filtered or balanced using SMOTE. This allows the models to be evaluated on data that retains its natural class distribution.
 
 ## 8. Results and Performance
 
-The models are evaluated using:
+To understand how well each model performs, I used the following evaluation metrics:
 
 - Precision
 - Recall
@@ -168,53 +182,60 @@ The models are evaluated using:
 ### Model Performance Comparison
 
 | Algorithm | Precision | Recall | F1-score | ROC-AUC | Accuracy |
-|---|---:|---:|---:|---:|---:|
-| Isolation Forest | 0.4091 | 0.3673 | 0.3871 | 0.9405 | 99.77% |
-| Logistic Regression | 0.0967 | 0.8673 | 0.1740 | 0.9723 | 98.40% |
-| Decision Tree | 0.1032 | 0.8673 | 0.1844 | 0.9045 | 98.51% |
-| KNN | 0.1128 | 0.8571 | 0.1993 | 0.9302 | 98.67% |
-| SVM | 0.1663 | 0.8673 | 0.2791 | 0.9766 | 99.13% |
-| Random Forest | 0.7434 | 0.8571 | 0.7962 | 0.9728 | 99.92% |
-| XGBoost | 0.3874 | 0.8776 | 0.5375 | 0.9701 | 99.71% |
-| CNN | 0.1209 | 0.8571 | 0.2119 | 0.9709 | 98.76% |
-| LSTM | 0.1334 | 0.8469 | 0.2306 | 0.9689 | 98.90% |
-| Hybrid Model (AE + RF + XGBoost) | 0.1981 | 0.8571 | 0.3218 | 0.9779 | 99.30% |
-| VQC (Quantum) | 0.5882 | 0.5102 | 0.5464 | 0.5801 | 58.08% |
+|---|---|---|---|---|---|
+| Isolation Forest | 0.2096 | 0.3571 | 0.2642 | 0.9500 | 99.66% |
+| Logistic Regression | 0.0229 | 0.9286 | 0.0447 | 0.9672 | 93.17% |
+| Decision Tree | 0.0123 | 0.8878 | 0.0243 | 0.8483 | 87.73% |
+| KNN | 0.0198 | 0.9286 | 0.0388 | 0.9367 | 92.08% |
+| SVM | 0.0223 | 0.9286 | 0.0435 | 0.9580 | 92.98% |
+| Random Forest | 0.0146 | 0.9184 | 0.0288 | 0.9664 | 89.35% |
+| XGBoost | 0.0158 | 0.9184 | 0.0310 | 0.9706 | 90.12% |
+| CNN | 0.0231 | 0.9286 | 0.0450 | 0.9608 | 93.22% |
+| LSTM | 0.0242 | 0.9082 | 0.0472 | 0.9722 | 93.69% |
+| Hybrid Model (AE + RF + XGBoost) | 0.0218 | 0.8673 | 0.0425 | 0.9640 | 93.28% |
+| VQC (Quantum) | 0.5402 | 0.4796 | 0.5081 | 0.5398 | 54.04% |
 
-*Note: Metrics are taken from the executed notebook and rounded to four decimal places. The VQC uses a separate, class-balanced test sample and should not be directly compared with the classical models.*
+**Note:** These metrics are taken from the executed notebook and rounded to four decimal places. The VQC uses a separate, roughly balanced test sample, so its results should not be directly compared with those of the classical models.
 
 ### Key Findings
 
-- The original dataset contains only 492 fraudulent transactions out of 284,807 transactions.
-- SMOTE was used to address class imbalance in the training data.
-- Random Forest achieved the highest F1-score of 0.7962 among the evaluated models.
-- Random Forest achieved 99.92% accuracy, with 85.71% fraud recall and 74.34% precision.
-- XGBoost achieved the highest fraud recall of 87.76% among the classical supervised models.
-- The hybrid model achieved a ROC-AUC score of 0.9779 but did not outperform Random Forest in F1-score.
-- The quantum classifier was evaluated separately and showed limited performance in this experiment.
+After comparing the results, I observed the following:
 
-**Important observation:** Accuracy alone is not sufficient for fraud detection because fraudulent transactions represent a very small percentage of the dataset. Precision, recall, F1-score, and ROC-AUC are also important when evaluating model performance.
+- Isolation Forest achieved the highest F1-score (0.2642) among the comparable models.
+- LSTM achieved the highest ROC-AUC (0.9722).
+- The highest fraud recall was 92.86%, achieved by Logistic Regression, KNN, SVM and CNN.
+- Random Forest reached 89.35% accuracy, 91.84% recall and 1.46% precision.
+- The hybrid model reached an F1-score of 0.0425 and ROC-AUC of 0.9640.
+- The quantum classifier, evaluated separately, reached an ROC-AUC of 0.5398 (0.5 is random).
+
+One thing I noticed during the evaluation is that accuracy alone is not enough to judge a fraud detection model. Since fraudulent transactions make up only a very small percentage of the dataset, a model can achieve high accuracy without identifying fraud effectively. This makes precision, recall, F1-score and ROC-AUC important metrics for this project.
 
 ## 9. Ablation Study
 
-An ablation study is performed to understand the contribution of each component in the proposed hybrid model.
+I also performed an ablation study to understand how each component contributes to the proposed hybrid model.
 
 | Model Configuration | Precision | Recall | F1-score | ROC-AUC | Accuracy |
-|---|---:|---:|---:|---:|---:|
-| Full Hybrid (AE + RF + XGB) | 0.1981 | 0.8571 | 0.3218 | 0.9779 | 99.30% |
-| Without Autoencoder | 0.5629 | 0.8673 | 0.6827 | 0.9788 | 99.84% |
-| Without Bagging (RF) | 0.1011 | 0.8776 | 0.1812 | 0.9748 | 98.46% |
-| Without Boosting (XGB) | 0.3762 | 0.8061 | 0.5130 | 0.9744 | 99.70% |
+|---|---|---|---|---|---|
+| Full Hybrid (AE + RF + XGB) | 0.0218 | 0.8673 | 0.0425 | 0.9640 | 93.28% |
+| Without Autoencoder | 0.0151 | 0.9082 | 0.0296 | 0.9757 | 89.77% |
+| Without Bagging (RF) | 0.0191 | 0.8776 | 0.0374 | 0.9564 | 92.23% |
+| Without Boosting (XGB) | 0.0261 | 0.8367 | 0.0507 | 0.9659 | 94.61% |
 
-The results show that removing the Autoencoder improved several evaluation metrics in this experiment. Therefore, the contribution of each component requires further investigation.
+The ablation results showed how the model's performance changed when individual components were removed:
+
+- Without Autoencoder: Removing this component lowered the F1-score from 0.0425 to 0.0296.
+- Without Bagging (RF): Removing this component lowered the F1-score from 0.0425 to 0.0374.
+- Without Boosting (XGB): Removing this component raised the F1-score from 0.0425 to 0.0507.
+
+These results helped me understand the contribution of each component and showed that combining multiple techniques does not always guarantee better performance.
 
 ## 10. Visualizations
 
-The notebook includes the following visualizations:
+I included the following visualizations in the notebook to better understand the dataset and compare the models. Values are also labelled on the bar charts.
 
 - Class distribution
 - Transaction amount boxplot
-- ROC curves
+- ROC curves (full range and zoomed)
 - AUC comparison chart
 - Grouped evaluation metrics
 - Confusion matrices
@@ -225,36 +246,44 @@ The notebook includes the following visualizations:
 ```text
 Credit-Card-Fraud-Detection/
 │
-├── fraud_detection_hybrid_quantum.ipynb
+├── fraud_detection_fixed.ipynb
 ├── README.md
 └── requirements.txt
 ```
 
-The dataset is downloaded automatically by the notebook, so it does not need to be uploaded separately.
+The notebook downloads the dataset automatically, so there is no need to upload the dataset separately.
 
 ## 12. How to Run the Project
+
+Follow these steps to run the project:
 
 1. Clone or download this repository.
 2. Open the notebook using Google Colab or Jupyter Notebook.
 3. Run the installation cell to install the required libraries.
-4. Execute the notebook cells in sequential order.
+4. Execute the notebook cells in order.
 5. The dataset will be downloaded automatically if a complete local copy is not available.
-6. Run all cells to train the models and view the evaluation results.
 
 ## 13. Limitations and Future Enhancements
 
-**Current Limitations**
-- The IQR outlier filter removes legitimate transactions and may affect how representative the dataset is.
-- Feature scaling is fitted before the train-test split, which introduces a small amount of data leakage.
+### Current Limitations
+
+While working on this project, I came across a few limitations in the current implementation:
+
+- The IQR outlier filter removes large legitimate transactions from training, while the test set still contains them. This may lower precision.
+- Hyperparameter tuning runs cross-validation on already-oversampled data, so tuning scores may be optimistic.
+- The classification threshold is not tuned on a validation set.
 - The training data is downsampled after SMOTE for computational efficiency.
 - The quantum model is trained and tested on a small, separate sample.
 - The dataset represents European card transactions from 2013 and may not reflect current fraud patterns.
 
-**Future Enhancements**
-- Build a fully leakage-free preprocessing pipeline.
+### Future Enhancements
+
+There are several areas where this project can be improved further:
+
+- Compare results with and without outlier removal.
+- Apply SMOTE inside each cross-validation fold.
 - Explore advanced techniques for handling imbalanced datasets.
 - Improve fraud detection precision while maintaining high recall.
-- Apply cross-validation and hyperparameter optimization.
 - Train the quantum classifier on a larger dataset.
 - Explore precision-recall curves and PR-AUC.
 - Develop a web-based application for fraud prediction.
@@ -271,6 +300,6 @@ https://doi.org/10.1016/j.tbench.2025.100252
 
 ## 15. Authors
 
-**Tharika S P**  
+Tharika S P
 
 GitHub: https://github.com/Tharika-SP
